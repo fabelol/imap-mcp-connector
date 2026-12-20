@@ -26,6 +26,17 @@ describe('buildMime', () => {
     expect(parsed.bcc).toBeUndefined();
   });
 
+  it('adds an HTML alternative next to the plain-text body when html is set', async () => {
+    const parsed = await simpleParser(await buildMime({ ...input, html: '<p>Sounds <b>good</b></p>' }, { keepBcc: false }));
+    expect(parsed.text?.trim()).toBe('Sounds good — see you then.');
+    expect(parsed.html).toContain('<b>good</b>');
+  });
+
+  it('stays plain text when html is not set', async () => {
+    const parsed = await simpleParser(await buildMime(input, { keepBcc: false }));
+    expect(parsed.html).toBe(false);
+  });
+
   it('keeps Bcc only when asked (for Drafts/Sent copies)', async () => {
     const parsed = await simpleParser(await buildMime(input, { keepBcc: true }));
     const bcc = Array.isArray(parsed.bcc) ? parsed.bcc[0] : parsed.bcc;

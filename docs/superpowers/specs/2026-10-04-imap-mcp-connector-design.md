@@ -135,7 +135,7 @@ Messages are addressed by `folder` + IMAP `uid`. Each level includes everything 
 |---|---|---|
 | `set_flags` | `folder`, `uids[]`, `add[]`, `remove[]` from {`seen`, `flagged`} | Sets/clears flags. |
 | `move_messages` | `folder`, `uids[]`, `destination` (folder path or role name `archive`/`inbox`/`junk`) | Moves messages. |
-| `create_draft` | `to[]`, `cc[]`, `bcc[]`, `subject`, `body` (plain text), optional `reply_to_uid` + `reply_to_folder` | Appends to Drafts with `\Draft`. Reply mode sets `In-Reply-To`, `References`, and `Re:` subject. |
+| `create_draft` | `to[]`, `cc[]`, `bcc[]`, `subject`, `body` (plain text), optional `html` (HTML alternative), optional `reply_to_uid` + `reply_to_folder` | Appends to Drafts with `\Draft`. Reply mode sets `In-Reply-To`, `References`, and `Re:` subject. |
 
 ### Full (`full`)
 

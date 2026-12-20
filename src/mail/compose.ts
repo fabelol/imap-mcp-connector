@@ -11,6 +11,7 @@ export interface ComposeInput {
   bcc: string[];
   subject: string;
   body: string;
+  html?: string;
   messageId: string;
   date: Date;
   inReplyTo?: string;
@@ -42,6 +43,7 @@ export async function buildMime(input: ComposeInput, opts: { keepBcc: boolean })
     bcc: input.bcc,
     subject: input.subject,
     text: input.body,
+    ...(input.html ? { html: input.html } : {}),
     messageId: input.messageId,
     date: input.date,
     inReplyTo: input.inReplyTo,
