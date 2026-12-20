@@ -19,6 +19,7 @@ export interface ComposeRequest {
   bcc?: string[];
   subject?: string;
   body: string;
+  html?: string;
   replyToUid?: number;
   replyToFolder?: string;
 }
@@ -50,6 +51,7 @@ async function prepare(deps: OutgoingDeps, user: User, req: ComposeRequest, now:
     bcc: req.bcc ?? [],
     subject,
     body: req.body,
+    html: req.html,
     messageId: `<${randomUUID()}@${domain}>`,
     date: new Date(now),
     inReplyTo: reply?.inReplyTo,
